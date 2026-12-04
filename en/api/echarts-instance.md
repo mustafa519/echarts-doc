@@ -922,6 +922,10 @@ default: {
     spinnerRadius: 10,
     // Line width of the "spinner". Available since `v4.8.0`.
     lineWidth: 5,
+    // Spinner animation controls. See availability and behavior below.
+    animationDuration: 1000,
+    animationDelay: 300,
+    animationEasing: 'circularInOut',
     // Font thick weight. Available since `v5.0.1`.
     fontWeight: 'normal',
     // Font style. Available since `v5.0.1`.
@@ -930,6 +934,21 @@ default: {
     fontFamily: 'sans-serif'
 }
     ```
+
+The following spinner animation controls are **unreleased** and require [apache/echarts#21901](https://github.com/apache/echarts/pull/21901):
+
+- `animationDuration` (`number`, default `1000`): duration of each spinner animation cycle, in milliseconds. Set to `0` to show a static spinner without animation. To hide the spinner, use `showSpinner: false`.
+- `animationDelay` (`number`, default `300`): delay of the spinner's start-angle animation relative to its end-angle animation, in milliseconds. This does not delay the loading mask or text.
+- `animationEasing` (`string|Function`, default `'circularInOut'`): a named [easing](option.html#animationEasing), a `cubic-bezier(...)` string, or a function that maps animation progress to eased progress.
+
+`animationDuration` and `animationDelay` must be finite, non-negative numbers. Invalid values use their defaults. These controls affect the spinner of the `'default'` loading effect.
+
+```js
+chart.showLoading('default', {
+    animationDuration: 0,
+    text: 'Loading'
+});
+```
 
 ## hideLoading(Function)
 

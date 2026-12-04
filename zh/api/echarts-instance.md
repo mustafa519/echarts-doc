@@ -918,6 +918,10 @@ default: {
     spinnerRadius: 10,
     // 旋转动画（spinner）的线宽。从 `v4.8.0` 开始支持。
     lineWidth: 5,
+    // 旋转动画控制项。支持状态及行为见下文。
+    animationDuration: 1000,
+    animationDelay: 300,
+    animationEasing: 'circularInOut',
     // 字体粗细。从 `v5.0.1` 开始支持。
     fontWeight: 'normal',
     // 字体风格。从 `v5.0.1` 开始支持。
@@ -926,6 +930,21 @@ default: {
     fontFamily: 'sans-serif'
 }
     ```
+
+以下旋转动画控制项**尚未发布**，需要 [apache/echarts#21901](https://github.com/apache/echarts/pull/21901)：
+
+- `animationDuration`（`number`，默认 `1000`）：旋转动画每个周期的时长，单位为毫秒。设置为 `0` 时保留静态的旋转图形，不播放动画。如需隐藏该图形，请设置 `showSpinner: false`。
+- `animationDelay`（`number`，默认 `300`）：起始角度动画相对于结束角度动画的延迟，单位为毫秒。此配置不会延迟加载遮罩或文字的显示。
+- `animationEasing`（`string|Function`，默认 `'circularInOut'`）：[缓动函数](option.html#animationEasing)名称、`cubic-bezier(...)` 字符串，或将动画进度映射为缓动后进度的函数。
+
+`animationDuration` 和 `animationDelay` 必须为有限的非负数，否则使用默认值。这些配置只控制 `'default'` 加载效果中的旋转动画。
+
+```js
+chart.showLoading('default', {
+    animationDuration: 0,
+    text: 'Loading'
+});
+```
 
 ## hideLoading(Function)
 

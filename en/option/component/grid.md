@@ -27,6 +27,31 @@ An [xAxis](~xAixs) or a [yAxis](~yAxis) can be shared by multiple `cartesian2d` 
 
 Whether to show the grid in rectangular coordinate.
 
+## baseAxis(string)
+
+**Unreleased:** requires [apache/echarts#21901](https://github.com/apache/echarts/pull/21901).
+
+Selects the base axis when both axes of a Cartesian coordinate system have [type](~xAxis.type) `'value'` or `'log'`.
+
+- `'x'`: use the x-axis as the base axis and the y-axis for stacked values.
+- `'y'`: use the y-axis as the base axis and the x-axis for stacked values.
+
+Leave this option unset to use automatic axis selection. If either axis has type `'category'` or `'time'`, automatic selection is preserved and this option is ignored.
+
+This is a grid-level setting. It keeps Cartesian series layout and stack calculation on the same base axis. For example, horizontal stacked bars with two value axes:
+
+```js
+option = {
+    grid: { baseAxis: 'y' },
+    xAxis: { type: 'value' },
+    yAxis: { type: 'value' },
+    series: [
+        { type: 'bar', stack: 'total', data: [[10, 1], [20, 2]] },
+        { type: 'bar', stack: 'total', data: [[5, 1], [15, 2]] }
+    ]
+};
+```
+
 {{ use: partial-rect-layout-width-height(
     componentName = "grid",
     defaultLeft = "'10%'",

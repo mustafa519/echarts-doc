@@ -62,6 +62,31 @@ const option = {
 
 是否显示直角坐标系网格。
 
+## baseAxis(string)
+
+**尚未发布：**需要 [apache/echarts#21901](https://github.com/apache/echarts/pull/21901)。
+
+当一个直角坐标系的两个轴的[类型](~xAxis.type)均为 `'value'` 或 `'log'` 时，指定其基准轴。
+
+- `'x'`：以 x 轴为基准轴，在 y 轴上堆叠数值。
+- `'y'`：以 y 轴为基准轴，在 x 轴上堆叠数值。
+
+不设置时，自动选择基准轴。如果任一轴的类型为 `'category'` 或 `'time'`，则忽略此配置，保留原有的自动选择逻辑。
+
+此配置作用于 grid，使直角坐标系中系列的布局和堆叠计算使用相同的基准轴。例如，在两个数值轴上绘制横向堆叠柱状图：
+
+```js
+option = {
+    grid: { baseAxis: 'y' },
+    xAxis: { type: 'value' },
+    yAxis: { type: 'value' },
+    series: [
+        { type: 'bar', stack: 'total', data: [[10, 1], [20, 2]] },
+        { type: 'bar', stack: 'total', data: [[5, 1], [15, 2]] }
+    ]
+};
+```
+
 {{ use: partial-rect-layout-width-height(
     componentName = "直角坐标系（grid）",
     defaultLeft = "'10%'",
